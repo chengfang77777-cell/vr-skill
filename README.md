@@ -1,268 +1,163 @@
-# 🎮 VR — Claude Code Skill for 3D Virtual Characters
+# AI 女友 — 3D VRM 虚拟伴侣
 
-> A Claude Code skill that captures the complete workflow for integrating interactive 3D VRM characters into Flutter applications using WebView + Three.js + three-vrm.
+基于 Flutter + Three.js + VRM 的 AI 虚拟伴侣应用。支持 3D 角色渲染、骨骼姿势编辑、表情驱动、TTS 语音合成。
 
-## What This Skill Does
+也是 **Claude Code "vr" skill** 的实战项目——完整记录了从 Live2D 失败到 WebView + Three.js 成功的全流程。
 
-This skill enables Claude Code to:
+## ✨ 功能
 
-- ✅ Set up 3D VRM character rendering in Flutter apps via WebView
-- ✅ Create local HTTP servers for serving 3D assets
-- ✅ Manipulate VRM bone skeletons for character posing
-- ✅ Implement emotion-driven facial expressions using VRM blend shapes
-- ✅ Build interactive 3D character viewers with touch controls
-- ✅ Integrate VRoid Hub models into mobile apps
-- ✅ Create pose editors for live bone adjustment
-- ✅ Implement smooth pose transitions using quaternion slerp
+### 🎮 3D VRM 角色
+- 5 个 VRoid Hub 模型，每个角色独立 3D 形象
+- WebView + Three.js + three-vrm 渲染
+- 手指旋转/缩放模型
+- 自动眨眼 + 呼吸动画
+- 角色始终注视用户（lookAt 跟随镜头）
 
-## Quick Start
+### 💃 骨骼姿势
+- 全骨骼可调（躯干/手臂/腿/手指）
+- 每个角色手调专属姿势参数
+- 5 组姿势库，每次对话随机切换
+- 四元数 slerp 平滑过渡（不扭曲）
 
-### 1. Install the Skill
+### 😊 表情系统
+- VRM blend shape：happy / shy / angry / sad / surprised / neutral / blush / blink
+- 情绪随 AI 对话自动变化
+- 面部表情与身体姿势解耦
 
-```bash
-# From GitHub
-git clone https://github.com/chengfang77777-cell/vr-skill ~/.claude/skills/vr
+### 🗣️ TTS 语音
+- MiMo TTS / CosyVoice 双引擎
+- 每个角色匹配专属音色（5 种女声）
+- Voice Design 模式支持自定义音色
 
-# Or in Claude Code, just mention 3D characters and it will auto-trigger
-```
+### 💬 AI 对话
+- DeepSeek API 驱动
+- 每个角色独立 System Prompt（性格/说话风格）
+- 上下文滑动窗口
+- 情绪自动判断（6 种）
 
-### 2. Trigger in Conversation
+### 🎨 背景
+- 8 种动画背景：星空/樱花/暖色/渐变/草地/夕阳/冰晶/神秘
+- 每个角色默认背景
 
-Just ask Claude naturally:
+---
 
-```
-"Add a 3D VRoid character to my Flutter app"
-"Set up VRM model loading with WebView"
-"Create a bone pose editor for my VRM characters"
-"Make my 3D character show happy/sad/angry expressions"
-"Set up per-character poses with smooth transitions"
-```
+## 🚀 快速开始
 
-Claude will automatically detect the VR skill and use the patterns documented here.
-
-## Architecture
-
-```
-┌─────────────────────────────────────────────────┐
-│                    Flutter App                    │
-│                                                   │
-│  ┌──────────┐    ┌────────────────────────────┐  │
-│  │ Dart Code │◄──►│  WebView (webview_flutter) │  │
-│  └──────────┘    └──────────┬─────────────────┘  │
-│                             │                     │
-│  ┌──────────┐    ┌──────────▼─────────────────┐  │
-│  │  shelf   │◄──►│  Three.js + three-vrm      │  │
-│  │  HTTP    │    │  (WebGL, local JS)         │  │
-│  │  Server  │    └──────────┬─────────────────┘  │
-│  └────┬─────┘               │                     │
-│       │              ┌──────▼─────┐               │
-│       └──────────────►  .vrm files│               │
-│                       └────────────┘               │
-└─────────────────────────────────────────────────┘
-```
-
-### Why WebView + Three.js Instead of Native?
-
-| Approach | Result |
-|----------|--------|
-| flutter_live2d (native plugin) | ❌ CMake/NDK issues, model loading failures |
-| Lottie animations | ❌ No free character models |
-| Rive animations | ❌ No free community characters |
-| WebView + Three.js | ✅ Works everywhere, well-maintained CDN, MIT license |
-
-### Why 127.0.0.1 Instead of localhost?
-
-Some Android ROMs (MIUI, ColorOS, HarmonyOS) don't resolve "localhost". Always use `127.0.0.1`.
-
-### Why Notification Manager Android Network Security Config?
-
-Without `networkSecurityConfig`, Chinese ROM WebViews silently block all HTTP traffic — even to localhost. The config XML is essential.
-
-## Features
-
-### 🎮 3D Character Rendering
-- WebGL rendering via Three.js
-- Touch rotation and zoom (OrbitControls)
-- Auto-blink and breathing idle animation
-- Character faces the camera (lookAt follows viewer)
-
-### 💃 Bone Posing System
-- All VRM humanoid bones accessible (arms, legs, spine, head, hands)
-- Additive rotation (preserves original skeleton)
-- Per-character pose presets
-- Smooth transitions via quaternion slerp (no Euler distortion)
-
-### 😊 Emotion System
-- VRM blend shapes: happy, shy, angry, sad, surprised, neutral, blush, blink
-- Emotion-driven facial expressions
-- Separated from pose system (emotion = face only, pose = body only)
-
-### 🔄 Pose Switching
-- Random pose selection from a 5-pose library
-- Quaternion slerp for smooth ~0.5s transitions
-- Snap to exact Euler angles at transition end (guarantees correctness)
-- Triggered per AI reply for dynamic interaction
-
-### 🛠️ Pose Editor Tool
-- Browser-based HTML tool (`templates/test_pose.html`)
-- Drag-drop VRM file to preview
-- Sliders + number inputs for every bone
-- Preset buttons for common poses
-- Copy-paste pose code for Flutter integration
-- Real-time visual feedback (no rebuild needed)
-
-## Installation
-
-### Prerequisites
-- Flutter SDK (3.24+)
+### 环境
+- Flutter 3.24+
 - Android minSdk 24
-- 5 JavaScript libraries (bundled locally, no CDN dependency at runtime)
+- Android Studio（构建 APK 用）
 
-### Step 1: Download JS Libraries
+### 运行
 
 ```bash
-# From jsdelivr CDN
-curl -L "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" -o assets/web/js/three.module.js
-curl -L "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.5.3/lib/three-vrm.module.min.js" -o assets/web/js/three-vrm.module.js
-curl -L "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js" -o assets/web/js/GLTFLoader.js
-curl -L "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js" -o assets/web/js/OrbitControls.js
-curl -L "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js" -o assets/web/js/BufferGeometryUtils.js
-
-# Fix GLTFLoader relative import
-sed -i "s|from '../utils/BufferGeometryUtils.js'|from '/js/BufferGeometryUtils.js'|g" assets/web/js/GLTFLoader.js
+git clone https://github.com/chengfang77777-cell/vr-skill.git
+cd vr-skill/ai-girlfriend
+flutter pub get
+flutter run -d android
 ```
 
-### Step 2: Add Flutter Dependencies
+### 构建 APK
 
-```yaml
-dependencies:
-  webview_flutter: ^4.8.0
-  shelf: ^1.4.1
-  path_provider: ^2.1.2
+```bash
+flutter build apk --debug
 ```
 
-### Step 3: Android Configuration
+---
 
-Add to `android/app/src/main/AndroidManifest.xml`:
-```xml
-<application android:usesCleartextTraffic="true"
-             android:networkSecurityConfig="@xml/network_security_config">
-```
-
-Create `android/app/src/main/res/xml/network_security_config.xml`:
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<network-security-config>
-    <base-config cleartextTrafficPermitted="true">
-        <trust-anchors><certificates src="system" /></trust-anchors>
-    </base-config>
-</network-security-config>
-```
-
-### Step 4: Get VRM Models
-
-Download free VRM models from [VRoid Hub](https://hub.vroid.com). Place them in `assets/models/`.
-
-Recommended search: "cute girl", "anime girl" — filter by "Allow Download: Yes".
-
-## File Structure
+## 🏗️ 技术架构
 
 ```
-your_project/
+Flutter App
+  └→ shelf HTTP server (127.0.0.1:随机端口)
+       └→ WebView 加载 viewer.html
+            ├→ Three.js WebGL 渲染
+            ├→ three-vrm 加载 .vrm 模型
+            ├→ OrbitControls 触摸旋转/缩放
+            ├→ 骨骼旋转（叠加式，保护原始 rig）
+            └→ ExpressionManager 面部 blend shape
+```
+
+### 关键设计
+
+| 决策 | 原因 |
+|------|------|
+| WebView + Three.js 而非原生 | flutter_live2d 有 CMake/NDK 问题 |
+| 本地 bundle JS 而非 CDN | 国内网络不稳定 |
+| `127.0.0.1` 而非 `localhost` | 部分 ROM 不解析 localhost |
+| `networkSecurityConfig` | 国产 ROM WebView 拦截 HTTP |
+| 四元数 slerp 而非 Euler lerp | Euler 插值导致骨骼扭曲 |
+| 叠加旋转（+=）而非绝对值 | 保护模型原始骨骼结构 |
+| 姿势/表情系统分离 | 切换姿势不重置表情 |
+
+---
+
+## 🛠️ 姿势编辑器
+
+打开 `test_pose.html`：
+
+1. 拖 `.vrm` 文件进去
+2. 调滑块/输入数值
+3. 点预设按钮看常见姿势
+4. 点「📋 复制姿势代码」导出
+
+浏览器实时预览，不用每次改完打包 APK。
+
+---
+
+## 📁 项目结构
+
+```
+ai-girlfriend/
 ├── assets/
-│   ├── models/           # .vrm files (15-30MB each)
-│   │   ├── senpai.vrm
-│   │   ├── genki.vrm
-│   │   ├── tsundere.vrm
-│   │   ├── oneesan.vrm
-│   │   └── iyashi.vrm
+│   ├── images/characters/   # 角色头像
+│   ├── models/              # .vrm 模型 (15-30MB)
+│   │   ├── senpai.vrm        # 温柔学姐
+│   │   ├── genki.vrm         # 活泼青梅
+│   │   ├── tsundere.vrm      # 傲娇同桌
+│   │   ├── oneesan.vrm       # 知性御姐
+│   │   └── iyashi.vrm        # 治愈邻家
 │   └── web/
-│       ├── js/            # Bundled JavaScript libraries
-│       │   ├── three.module.js (700KB)
-│       │   ├── three-vrm.module.js (150KB)
-│       │   ├── GLTFLoader.js
-│       │   ├── OrbitControls.js
-│       │   └── BufferGeometryUtils.js
-│       └── vrm_viewer.html
+│       ├── js/               # Three.js + three-vrm (本地)
+│       └── vrm_viewer.html   # VRM 渲染器
 ├── lib/
+│   ├── core/                 # 主题/常量/情绪映射
+│   ├── models/               # Message / Character
+│   ├── data/                 # API / TTS / Storage / 预设角色
+│   ├── domain/               # Riverpod Providers
 │   └── presentation/
-│       └── widgets/
-│           └── avatar_display.dart  # Main widget
-├── test_pose.html         # Bone pose editor
+│       ├── pages/            # 页面
+│       └── widgets/          # 组件（含 avatar_display）
+├── test_pose.html            # 骨骼姿势编辑器
 └── pubspec.yaml
 ```
 
-## Key Design Decisions
+---
 
-| Decision | Why |
-|----------|-----|
-| WebView over native plugin | flutter_live2d has CMake/NDK issues on Android |
-| Local JS over CDN | No network dependency at runtime, faster loading |
-| 127.0.0.1 over localhost | Some ROMs don't resolve "localhost" |
-| shelf HTTP server | Clean static file serving, easy MIME type control |
-| Quaternion slerp over Euler lerp | Euler interpolation causes bone twisting |
-| Additive rotation over absolute | Preserves model's original bone rig |
-| Separate emotion/pose systems | Pose switches don't reset facial expressions |
+## 📋 踩过的坑
 
-## Common Issues & Solutions
+| 问题 | 原因 | 解决 |
+|------|------|------|
+| 模型一直转圈 | WebView 拦截 localhost | 加 networkSecurityConfig |
+| 模型显示为乱码 | shelf 没设 Content-Type | 设 MIME 头 |
+| 角色背对镜头 | 模型默认朝向 | `rotation.y = PI` |
+| 切换姿势骨骼扭曲 | Euler 角直接插值 | 四元数 slerp |
+| `Script error :0` | 函数没挂 window | `window.func = func` |
+| `expressionMap.forEach` 不是函数 | Map vs 普通对象 | typeof 检查 |
+| 只有 happy 表情 | system prompt 示例单一 | 加情绪变化指令 |
+| TTS 没声音 | Edge TTS 被墙 | 换 CosyVoice/MiMo |
 
-| Issue | Cause | Fix |
-|-------|-------|-----|
-| Model doesn't load (spinner forever) | WebView blocks localhost | Add networkSecurityConfig |
-| Model displayed as text | Missing Content-Type header | Set MIME type in shelf server |
-| Character faces backward | Model default orientation | `vrm.scene.rotation.y = Math.PI` |
-| Bones look twisted during transition | Euler angle interpolation | Use quaternion slerp |
-| "Script error, :0" | Function not on window | `window.funcName = funcName` |
-| expressionMap.forEach not a function | Map vs plain object | Check typeof before calling |
-| Only one emotion works | AI prompt bias | Add emotion variety instruction to system prompt |
+---
 
-## Tech Stack
+## 📄 许可证
 
-- **Flutter** — Cross-platform app framework
-- **Three.js** — WebGL 3D rendering engine
-- **@pixiv/three-vrm** — VRM model loader for Three.js (MIT license)
-- **webview_flutter** — Flutter WebView plugin
-- **shelf** — Dart HTTP server
-- **VRoid Hub / VRM** — 3D avatar format
+MIT License
 
-## License
+## 🙏 致谢
 
-This skill (documentation + templates) is MIT licensed.
-
-The bundled JavaScript libraries have their own licenses:
-- Three.js: MIT
-- three-vrm: MIT (pixiv)
-- VRM models from VRoid Hub: Per-model license (check each model's terms)
-
-## Contributing
-
-Found a bug or have an improvement? Open an issue or PR on GitHub.
-
-## Real-World Example: AI Girlfriend App
-
-This skill was battle-tested by building a complete AI companion app with these features:
-
-| Feature | Implementation |
-|---------|---------------|
-| 5 VRoid characters | Custom models from VRoid Hub (15-30MB each) |
-| Per-character poses | Hand-tuned bone rotations, 5 unique poses |
-| Pose switching | Random pose from 5-pose library on each AI reply |
-| Emotion expressions | 6 blend shapes (happy/shy/angry/sad/surprised/neutral) |
-| TTS voice | 5 matching Chinese voices per character |
-| AI backend | DeepSeek API with per-character System Prompt |
-| Character switching | Hot-reload different VRM files at runtime |
-| Pose editor | test_pose.html — real-time visual bone adjustment |
-
-### Lessons Learned (The Hard Way)
-
-1. **flutter_live2d doesn't work on Android** — CMake/NDK compilation issues + model file loading failures
-2. **CDN-hosted JS fails in China** — always bundle JS locally
-3. **WebView blocks localhost on Chinese ROMs** — needs `networkSecurityConfig` XML
-4. **Euler angle lerp twists bones** — must use quaternion slerp
-5. **VRM expressionMap type varies per model** — check `typeof .forEach` before calling
-6. **Shelf server must set Content-Type** — otherwise binary shows as garbled text
-7. **`localhost` doesn't resolve on some phones** — always use `127.0.0.1`
-
-## Credits
-
-This skill was created based on the experience of building a full AI companion app with 3D VRoid characters — from initial Live2D failures through multiple WebView iterations to the final stable architecture documented here.
+- [Three.js](https://threejs.org/) — WebGL 渲染引擎 (MIT)
+- [@pixiv/three-vrm](https://github.com/pixiv/three-vrm) — VRM 加载器 (MIT)
+- [VRoid Hub](https://hub.vroid.com) — 免费 VRM 模型
+- [DeepSeek](https://deepseek.com/) — AI 对话
+- [阿里云百炼](https://bailian.console.aliyun.com/) — CosyVoice TTS
+- [MiMo TTS](https://xiaomimimo.com/) — 语音合成
