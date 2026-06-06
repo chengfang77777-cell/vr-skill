@@ -20,12 +20,10 @@ This skill enables Claude Code to:
 ### 1. Install the Skill
 
 ```bash
-# In Claude Code:
-# Method 1 — from GitHub
-git clone https://github.com/YOUR_USER/vr-skill ~/.claude/skills/vr
+# From GitHub
+git clone https://github.com/chengfang77777-cell/vr-skill ~/.claude/skills/vr
 
-# Method 2 — Manual install
-# Copy the `vr/` folder to your Claude Code skills directory
+# Or in Claude Code, just mention 3D characters and it will auto-trigger
 ```
 
 ### 2. Trigger in Conversation
@@ -239,6 +237,31 @@ The bundled JavaScript libraries have their own licenses:
 ## Contributing
 
 Found a bug or have an improvement? Open an issue or PR on GitHub.
+
+## Real-World Example: AI Girlfriend App
+
+This skill was battle-tested by building a complete AI companion app with these features:
+
+| Feature | Implementation |
+|---------|---------------|
+| 5 VRoid characters | Custom models from VRoid Hub (15-30MB each) |
+| Per-character poses | Hand-tuned bone rotations, 5 unique poses |
+| Pose switching | Random pose from 5-pose library on each AI reply |
+| Emotion expressions | 6 blend shapes (happy/shy/angry/sad/surprised/neutral) |
+| TTS voice | 5 matching Chinese voices per character |
+| AI backend | DeepSeek API with per-character System Prompt |
+| Character switching | Hot-reload different VRM files at runtime |
+| Pose editor | test_pose.html — real-time visual bone adjustment |
+
+### Lessons Learned (The Hard Way)
+
+1. **flutter_live2d doesn't work on Android** — CMake/NDK compilation issues + model file loading failures
+2. **CDN-hosted JS fails in China** — always bundle JS locally
+3. **WebView blocks localhost on Chinese ROMs** — needs `networkSecurityConfig` XML
+4. **Euler angle lerp twists bones** — must use quaternion slerp
+5. **VRM expressionMap type varies per model** — check `typeof .forEach` before calling
+6. **Shelf server must set Content-Type** — otherwise binary shows as garbled text
+7. **`localhost` doesn't resolve on some phones** — always use `127.0.0.1`
 
 ## Credits
 
