@@ -43,16 +43,24 @@
 
 ## 🚀 快速开始
 
+> 本仓库包含 Claude Code 的 `vr` skill（`SKILL.md`）和姿势编辑器（`templates/test_pose.html`）。上面介绍的 AI 女友应用是用这个 skill 做出来的实战项目，源码还没有放进本仓库。
+
+### 安装 skill
+
+```bash
+git clone https://github.com/chengfang77777-cell/vr-skill.git ~/.claude/skills/vr
+```
+
+装好后在 Claude Code 里直接说需求，比如「给我的 Flutter 应用加一个 3D VRoid 角色」「做一个 VRM 骨骼姿势编辑器」，skill 会自动触发。
+
 ### 环境
 - Flutter 3.24+
 - Android minSdk 24
 - Android Studio（构建 APK 用）
 
-### 运行
+### 运行（在用 skill 搭好的 Flutter 项目里）
 
 ```bash
-git clone https://github.com/chengfang77777-cell/vr-skill.git
-cd vr-skill/ai-girlfriend
 flutter pub get
 flutter run -d android
 ```
@@ -94,7 +102,7 @@ Flutter App
 
 ## 🛠️ 姿势编辑器
 
-打开 `test_pose.html`：
+用浏览器打开 `templates/test_pose.html`：
 
 1. 拖 `.vrm` 文件进去
 2. 调滑块/输入数值
@@ -106,6 +114,8 @@ Flutter App
 ---
 
 ## 📁 项目结构
+
+AI 女友应用的目录结构，供参考（源码不在本仓库）：
 
 ```
 ai-girlfriend/
@@ -151,7 +161,7 @@ ai-girlfriend/
 
 ## 📄 许可证
 
-MIT License
+MIT License，见 [LICENSE](LICENSE)。
 
 ## 🙏 致谢
 
